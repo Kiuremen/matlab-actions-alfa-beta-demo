@@ -1,4 +1,4 @@
-# MATLAB Actions Test
+# MATLAB Actions: demo alfa e beta
 
 Piccolo esempio per provare MATLAB Actions direttamente su GitHub: calcolare la media di un vettore. Non servono toolbox aggiuntivi.
 
@@ -41,7 +41,11 @@ Il workflow complessivo risultera' rosso a causa dell'errore voluto nell'alfa. I
 
 I report sono conservati per 30 giorni. I test partono a ogni push e pull request; puoi anche avviarli con **Run workflow** dalla scheda Actions. `fail-fast: false` permette alla beta di completare anche se l'alfa fallisce.
 
-## Licenza per repository private
+## Licenza
+
+Questa repository e' pubblica: per questo esempio le MATLAB Actions forniscono automaticamente la licenza. Non occorre configurare un token personale.
+
+### Se la repository viene resa privata
 
 Per una repository privata MathWorks richiede un MATLAB batch licensing token. Il workflow legge il secret `MLM_LICENSE_TOKEN`.
 
