@@ -1,4 +1,4 @@
-name: MATLAB Tests
+name: MATLAB - confronto alfa e beta
 
 on:
   push:
@@ -10,7 +10,15 @@ permissions:
 
 jobs:
   matlab-test:
+    name: MATLAB ${{ matrix.versione }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        versione: [alfa, beta]
+    env:
+      MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
 
     steps:
       - name: Checkout repository
@@ -21,5 +29,20 @@ jobs:
         with:
           release: R2025b
 
-      - name: Run MATLAB tests
+      - name: Esegui gli stessi tre test
         uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: Calcolo media ${{ matrix.versione }}
+          select-by-folder: test
+          test-results-junit: test-results/results.xml
+          test-results-html: test-results/html
+          generate-summary: true
+
+      - name: Salva i report anche quando un test fallisce
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.versione }}
+          path: test-results/
+          retention-days: 30
+          if-no-files-found: warn
